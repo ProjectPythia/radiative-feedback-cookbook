@@ -16,37 +16,67 @@
 <style>/* CSS stylesheet for displaying xarray objects in notebooks */
 
 :root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base rgba(0, 0, 0, 1))
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, white)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
   );
 }
 
@@ -55,36 +85,57 @@ html[data-theme="dark"],
 body[data-theme="dark"],
 body.vscode-dark {
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, #111111)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
   );
 }
 
@@ -237,6 +288,20 @@ body.vscode-dark {
   grid-column: 2 / -1;
 }
 
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
 .xr-section-details {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -379,6 +444,15 @@ body.vscode-dark {
   display: contents;
 }
 
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
 .xr-var-item > div,
 .xr-var-item label,
 .xr-var-item > .xr-var-name span {
@@ -447,8 +521,8 @@ body.vscode-dark {
 .xr-index-data {
   display: none;
   border-top: 2px dotted var(--xr-background-color);
-  padding-bottom: 20px !important;
-  padding-top: 10px !important;
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
 }
 
 .xr-var-attrs-in + label,
@@ -463,6 +537,37 @@ body.vscode-dark {
   display: block;
 }
 
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
 .xr-var-data > table {
   float: right;
 }
@@ -471,6 +576,11 @@ body.vscode-dark {
 .xr-index-data > pre,
 .xr-var-data > table > tbody > tr {
   background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
 }
 
 .xr-var-name span,
@@ -495,6 +605,18 @@ dl.xr-attrs {
   grid-template-columns: 125px auto;
 }
 
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
 .xr-attrs dt,
 .xr-attrs dd {
   padding: 0;
@@ -507,11 +629,12 @@ dl.xr-attrs {
 .xr-attrs dt {
   font-weight: normal;
   grid-column: 1;
+  color: var(--xr-font-color2);
 }
 
 .xr-attrs dt:hover span {
   display: inline-block;
-  background: var(--xr-background-color);
+  background: var(--xr-row-color, var(--xr-background-color));
   padding-right: 10px;
 }
 
@@ -535,10 +658,64 @@ dl.xr-attrs {
 
 .xr-var-attrs-in:checked + label > .xr-icon-file-text2,
 .xr-var-data-in:checked + label > .xr-icon-database,
-.xr-index-data-in:checked + label > .xr-icon-database {
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
   color: var(--xr-font-color0);
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
 }
 </style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 319MB
 Dimensions:         (member_id: 1, dcpp_init_year: 1, time: 360, lat: 192,
@@ -571,13 +748,13 @@ Attributes: (12/53)
     intake_esm_attrs:grid_label:      gn
     intake_esm_attrs:version:         20190815
     intake_esm_attrs:_data_format_:   zarr
-    intake_esm_dataset_key:           RFMIP.NCAR.CESM2.piClim-4xCO2.Amon.gn</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-76bbd113-93e0-4439-b299-1a0f794a85dd' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-76bbd113-93e0-4439-b299-1a0f794a85dd' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>member_id</span>: 1</li><li><span class='xr-has-index'>dcpp_init_year</span>: 1</li><li><span class='xr-has-index'>time</span>: 360</li><li><span class='xr-has-index'>lat</span>: 192</li><li><span class='xr-has-index'>lon</span>: 288</li><li><span>nbnd</span>: 2</li></ul></div></li><li class='xr-section-item'><input id='section-1adc44b4-086b-439c-95c9-d051f614fa02' class='xr-section-summary-in' type='checkbox' checked /><label for='section-1adc44b4-086b-439c-95c9-d051f614fa02' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(8)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>member_id</span></div><div class='xr-var-dims'>(member_id)</div><div class='xr-var-dtype'>object</div><div class='xr-var-preview xr-preview'>&#x27;r1i1p1f1&#x27;</div><input id='attrs-eaf61fab-2b13-4399-87ad-e6e0858e62c3' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-eaf61fab-2b13-4399-87ad-e6e0858e62c3' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-7cb047ec-e6a7-4bdd-ab25-fb577d04ca19' class='xr-var-data-in' type='checkbox'><label for='data-7cb047ec-e6a7-4bdd-ab25-fb577d04ca19' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;r1i1p1f1&#x27;], dtype=object)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>dcpp_init_year</span></div><div class='xr-var-dims'>(dcpp_init_year)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan</div><input id='attrs-f1afd642-d4d6-4a79-9c1e-ae825da556e1' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-f1afd642-d4d6-4a79-9c1e-ae825da556e1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-94160c4c-086f-462b-b1e9-ad5b5f4858a6' class='xr-var-data-in' type='checkbox'><label for='data-94160c4c-086f-462b-b1e9-ad5b5f4858a6' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([nan])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>object</div><div class='xr-var-preview xr-preview'>0001-01-15 12:00:00 ... 0030-12-...</div><input id='attrs-7d88a287-d66b-47dc-93fe-d3f2df6e5227' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-7d88a287-d66b-47dc-93fe-d3f2df6e5227' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-054d7ed8-072c-46bb-81e8-5f8a6f3c5f26' class='xr-var-data-in' type='checkbox'><label for='data-054d7ed8-072c-46bb-81e8-5f8a6f3c5f26' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis :</span></dt><dd>T</dd><dt><span>bounds :</span></dt><dd>time_bnds</dd><dt><span>standard_name :</span></dt><dd>time</dd><dt><span>title :</span></dt><dd>time</dd><dt><span>type :</span></dt><dd>double</dd></dl></div><div class='xr-var-data'><pre>array([cftime.DatetimeNoLeap(1, 1, 15, 12, 0, 0, 0, has_year_zero=True),
+    intake_esm_dataset_key:           RFMIP.NCAR.CESM2.piClim-4xCO2.Amon.gn</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-668ed8b9-229e-4949-a617-bb8079b4bfe6' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-668ed8b9-229e-4949-a617-bb8079b4bfe6' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>member_id</span>: 1</li><li><span class='xr-has-index'>dcpp_init_year</span>: 1</li><li><span class='xr-has-index'>time</span>: 360</li><li><span class='xr-has-index'>lat</span>: 192</li><li><span class='xr-has-index'>lon</span>: 288</li><li><span>nbnd</span>: 2</li></ul></div></li><li class='xr-section-item'><input id='section-317ec9ea-2c39-430e-aced-7e953077d49d' class='xr-section-summary-in' type='checkbox' checked /><label for='section-317ec9ea-2c39-430e-aced-7e953077d49d' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(8)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-2e0c44ef-f6b5-4743-bd8b-7668d9ecc3a2' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-2e0c44ef-f6b5-4743-bd8b-7668d9ecc3a2' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-66496655-880a-425b-a42b-c84ac33bb1f3' class='xr-all-data-in' type='checkbox'><label for='data-all-66496655-880a-425b-a42b-c84ac33bb1f3' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>member_id</span></div><div class='xr-var-dims'>(member_id)</div><div class='xr-var-dtype'>object</div><div class='xr-var-preview xr-preview'>&#x27;r1i1p1f1&#x27;</div><input id='attrs-cc8b18f9-85d9-4307-b85b-ab0eb5da5dfb' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-cc8b18f9-85d9-4307-b85b-ab0eb5da5dfb' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-7c9e8558-98b8-4b22-aea4-869dc44285c4' class='xr-var-data-in' type='checkbox'><label for='data-7c9e8558-98b8-4b22-aea4-869dc44285c4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;r1i1p1f1&#x27;], dtype=object)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>dcpp_init_year</span></div><div class='xr-var-dims'>(dcpp_init_year)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan</div><input id='attrs-19b1baef-d799-41c0-b97b-34d824e2af60' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-19b1baef-d799-41c0-b97b-34d824e2af60' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-05e05060-4c5d-4a80-8f7f-771cff98866c' class='xr-var-data-in' type='checkbox'><label for='data-05e05060-4c5d-4a80-8f7f-771cff98866c' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([nan])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>object</div><div class='xr-var-preview xr-preview'>0001-01-15 12:00:00 ... 0030-12-...</div><input id='attrs-5eb6c990-9637-482d-965c-e067e6bb4d30' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5eb6c990-9637-482d-965c-e067e6bb4d30' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-bdfc3d17-c2c4-469c-b182-6f70f7c85855' class='xr-var-data-in' type='checkbox'><label for='data-bdfc3d17-c2c4-469c-b182-6f70f7c85855' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>T</dd><dt><span>bounds</span></dt><dd>time_bnds</dd><dt><span>standard_name</span></dt><dd>time</dd><dt><span>title</span></dt><dd>time</dd><dt><span>type</span></dt><dd>double</dd></dl></div><div class='xr-var-data'><pre>array([cftime.DatetimeNoLeap(1, 1, 15, 12, 0, 0, 0, has_year_zero=True),
        cftime.DatetimeNoLeap(1, 2, 14, 0, 0, 0, 0, has_year_zero=True),
        cftime.DatetimeNoLeap(1, 3, 15, 12, 0, 0, 0, has_year_zero=True), ...,
        cftime.DatetimeNoLeap(30, 10, 15, 12, 0, 0, 0, has_year_zero=True),
        cftime.DatetimeNoLeap(30, 11, 15, 0, 0, 0, 0, has_year_zero=True),
        cftime.DatetimeNoLeap(30, 12, 15, 12, 0, 0, 0, has_year_zero=True)],
-      shape=(360,), dtype=object)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lat</span></div><div class='xr-var-dims'>(lat)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>-90.0 -89.06 -88.12 ... 89.06 90.0</div><input id='attrs-03b2eb9a-5094-4a08-bef6-ff6e4dbba178' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-03b2eb9a-5094-4a08-bef6-ff6e4dbba178' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-abab3dd0-0fa1-44cc-8c0e-a203ddf66f08' class='xr-var-data-in' type='checkbox'><label for='data-abab3dd0-0fa1-44cc-8c0e-a203ddf66f08' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis :</span></dt><dd>Y</dd><dt><span>bounds :</span></dt><dd>lat_bnds</dd><dt><span>standard_name :</span></dt><dd>latitude</dd><dt><span>title :</span></dt><dd>Latitude</dd><dt><span>type :</span></dt><dd>double</dd><dt><span>units :</span></dt><dd>degrees_north</dd><dt><span>valid_max :</span></dt><dd>90.0</dd><dt><span>valid_min :</span></dt><dd>-90.0</dd></dl></div><div class='xr-var-data'><pre>array([-90.      , -89.057592, -88.115183, -87.172775, -86.230366, -85.287958,
+      shape=(360,), dtype=object)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lat</span></div><div class='xr-var-dims'>(lat)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>-90.0 -89.06 -88.12 ... 89.06 90.0</div><input id='attrs-ff38b2b1-4a87-47ee-b727-dadb0feb918d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-ff38b2b1-4a87-47ee-b727-dadb0feb918d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e6cc6166-1a6b-48ae-840a-082e987147ad' class='xr-var-data-in' type='checkbox'><label for='data-e6cc6166-1a6b-48ae-840a-082e987147ad' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Y</dd><dt><span>bounds</span></dt><dd>lat_bnds</dd><dt><span>standard_name</span></dt><dd>latitude</dd><dt><span>title</span></dt><dd>Latitude</dd><dt><span>type</span></dt><dd>double</dd><dt><span>units</span></dt><dd>degrees_north</dd><dt><span>valid_max</span></dt><dd>90.0</dd><dt><span>valid_min</span></dt><dd>-90.0</dd></dl></div><div class='xr-var-data'><pre>array([-90.      , -89.057592, -88.115183, -87.172775, -86.230366, -85.287958,
        -84.34555 , -83.403141, -82.460733, -81.518325, -80.575916, -79.633508,
        -78.691099, -77.748691, -76.806283, -75.863874, -74.921466, -73.979058,
        -73.036649, -72.094241, -71.151832, -70.209424, -69.267016, -68.324607,
@@ -608,7 +785,7 @@ Attributes: (12/53)
         68.324607,  69.267016,  70.209424,  71.151832,  72.094241,  73.036649,
         73.979058,  74.921466,  75.863874,  76.806283,  77.748691,  78.691099,
         79.633508,  80.575916,  81.518325,  82.460733,  83.403141,  84.34555 ,
-        85.287958,  86.230366,  87.172775,  88.115183,  89.057592,  90.      ])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lon</span></div><div class='xr-var-dims'>(lon)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 1.25 2.5 ... 356.2 357.5 358.8</div><input id='attrs-333ecc66-4042-46b4-b9be-7afec6388664' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-333ecc66-4042-46b4-b9be-7afec6388664' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e52f4d66-7580-44e0-8cd9-6b8c85cdc9b7' class='xr-var-data-in' type='checkbox'><label for='data-e52f4d66-7580-44e0-8cd9-6b8c85cdc9b7' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis :</span></dt><dd>X</dd><dt><span>bounds :</span></dt><dd>lon_bnds</dd><dt><span>standard_name :</span></dt><dd>longitude</dd><dt><span>title :</span></dt><dd>Longitude</dd><dt><span>type :</span></dt><dd>double</dd><dt><span>units :</span></dt><dd>degrees_east</dd><dt><span>valid_max :</span></dt><dd>360.0</dd><dt><span>valid_min :</span></dt><dd>0.0</dd></dl></div><div class='xr-var-data'><pre>array([  0.  ,   1.25,   2.5 , ..., 356.25, 357.5 , 358.75], shape=(288,))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>lat_bnds</span></div><div class='xr-var-dims'>(lat, nbnd)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(192, 2), meta=np.ndarray&gt;</div><input id='attrs-4a809201-1cb7-409d-a831-5d220457ff91' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4a809201-1cb7-409d-a831-5d220457ff91' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-18959c70-954e-4d96-a7e9-ba22bf7ef3b4' class='xr-var-data-in' type='checkbox'><label for='data-18959c70-954e-4d96-a7e9-ba22bf7ef3b4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units :</span></dt><dd>degrees_north</dd></dl></div><div class='xr-var-data'><table>
+        85.287958,  86.230366,  87.172775,  88.115183,  89.057592,  90.      ])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lon</span></div><div class='xr-var-dims'>(lon)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 1.25 2.5 ... 356.2 357.5 358.8</div><input id='attrs-d4fdea5c-b6b8-4444-b1e6-bdf79e4a6626' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d4fdea5c-b6b8-4444-b1e6-bdf79e4a6626' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b8894bf7-8ceb-4070-a831-8e2846f8337d' class='xr-var-data-in' type='checkbox'><label for='data-b8894bf7-8ceb-4070-a831-8e2846f8337d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>X</dd><dt><span>bounds</span></dt><dd>lon_bnds</dd><dt><span>standard_name</span></dt><dd>longitude</dd><dt><span>title</span></dt><dd>Longitude</dd><dt><span>type</span></dt><dd>double</dd><dt><span>units</span></dt><dd>degrees_east</dd><dt><span>valid_max</span></dt><dd>360.0</dd><dt><span>valid_min</span></dt><dd>0.0</dd></dl></div><div class='xr-var-data'><pre>array([  0.  ,   1.25,   2.5 , ..., 356.25, 357.5 , 358.75], shape=(288,))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>lat_bnds</span></div><div class='xr-var-dims'>(lat, nbnd)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(192, 2), meta=np.ndarray&gt;</div><input id='attrs-61111a74-c9e7-4966-8a54-d4c51c5226b0' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-61111a74-c9e7-4966-8a54-d4c51c5226b0' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-971ea08b-4633-42e1-a4e2-6373da674949' class='xr-var-data-in' type='checkbox'><label for='data-971ea08b-4633-42e1-a4e2-6373da674949' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units</span></dt><dd>degrees_north</dd></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -663,7 +840,7 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>lon_bnds</span></div><div class='xr-var-dims'>(lon, nbnd)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(288, 2), meta=np.ndarray&gt;</div><input id='attrs-fe5de052-d013-498b-8b1b-780add4ab6aa' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fe5de052-d013-498b-8b1b-780add4ab6aa' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3c94dbe6-3b1e-46ea-8cfe-704d5a605b7f' class='xr-var-data-in' type='checkbox'><label for='data-3c94dbe6-3b1e-46ea-8cfe-704d5a605b7f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units :</span></dt><dd>degrees_east</dd></dl></div><div class='xr-var-data'><table>
+</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>lon_bnds</span></div><div class='xr-var-dims'>(lon, nbnd)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(288, 2), meta=np.ndarray&gt;</div><input id='attrs-1eece0ba-1fac-4c2e-be67-a4813c70a401' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-1eece0ba-1fac-4c2e-be67-a4813c70a401' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-98513077-1aab-4d7e-baf2-ba40b9a8ffe2' class='xr-var-data-in' type='checkbox'><label for='data-98513077-1aab-4d7e-baf2-ba40b9a8ffe2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units</span></dt><dd>degrees_east</dd></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -718,7 +895,7 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>time_bnds</span></div><div class='xr-var-dims'>(time, nbnd)</div><div class='xr-var-dtype'>object</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(360, 2), meta=np.ndarray&gt;</div><input id='attrs-0c2315ca-6941-4d8f-a3e6-af31ad6ef7ec' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-0c2315ca-6941-4d8f-a3e6-af31ad6ef7ec' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9005a69b-d532-4574-aa0b-2986e071750a' class='xr-var-data-in' type='checkbox'><label for='data-9005a69b-d532-4574-aa0b-2986e071750a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><table>
+</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>time_bnds</span></div><div class='xr-var-dims'>(time, nbnd)</div><div class='xr-var-dtype'>object</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(360, 2), meta=np.ndarray&gt;</div><input id='attrs-2e2d3993-45dc-4436-831e-c94f5d6d627f' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-2e2d3993-45dc-4436-831e-c94f5d6d627f' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1ffdcdfb-51d6-48cd-aaf3-8cc061a40efb' class='xr-var-data-in' type='checkbox'><label for='data-1ffdcdfb-51d6-48cd-aaf3-8cc061a40efb' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -773,7 +950,7 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li></ul></div></li><li class='xr-section-item'><input id='section-ce334be5-acad-4237-ae21-369670d5b0f2' class='xr-section-summary-in' type='checkbox' checked /><label for='section-ce334be5-acad-4237-ae21-369670d5b0f2' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(4)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>tas</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-7c0dab74-db4d-4f20-b63f-9425c3462064' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-7c0dab74-db4d-4f20-b63f-9425c3462064' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-16cf4554-6959-4b35-bb07-ae0587070224' class='xr-var-data-in' type='checkbox'><label for='data-16cf4554-6959-4b35-bb07-ae0587070224' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures :</span></dt><dd>area: areacella</dd><dt><span>cell_methods :</span></dt><dd>area: time: mean</dd><dt><span>comment :</span></dt><dd>TREFHT</dd><dt><span>description :</span></dt><dd>near-surface (usually, 2 meter) air temperature</dd><dt><span>frequency :</span></dt><dd>mon</dd><dt><span>id :</span></dt><dd>tas</dd><dt><span>long_name :</span></dt><dd>Near-Surface Air Temperature</dd><dt><span>mipTable :</span></dt><dd>Amon</dd><dt><span>out_name :</span></dt><dd>tas</dd><dt><span>prov :</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm :</span></dt><dd>atmos</dd><dt><span>standard_name :</span></dt><dd>air_temperature</dd><dt><span>time :</span></dt><dd>time</dd><dt><span>time_label :</span></dt><dd>time-mean</dd><dt><span>time_title :</span></dt><dd>Temporal mean</dd><dt><span>title :</span></dt><dd>Near-Surface Air Temperature</dd><dt><span>type :</span></dt><dd>real</dd><dt><span>units :</span></dt><dd>K</dd><dt><span>variable_id :</span></dt><dd>tas</dd></dl></div><div class='xr-var-data'><table>
+</table></div></li></ul></div></li><li class='xr-section-item'><input id='section-05c1ce30-e4fe-472e-81e9-7d2c910d64e7' class='xr-section-summary-in' type='checkbox' checked /><label for='section-05c1ce30-e4fe-472e-81e9-7d2c910d64e7' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(4)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-3a34c3e2-ae5e-44eb-9e6e-031c23df2da2' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-3a34c3e2-ae5e-44eb-9e6e-031c23df2da2' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-ac699ee5-cd98-4811-a1b3-394375bfd9ba' class='xr-all-data-in' type='checkbox'><label for='data-all-ac699ee5-cd98-4811-a1b3-394375bfd9ba' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>tas</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-07980a76-df46-41a6-b070-a96721e4cb09' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-07980a76-df46-41a6-b070-a96721e4cb09' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1f807714-8959-457f-9f5b-1274bff2b4ec' class='xr-var-data-in' type='checkbox'><label for='data-1f807714-8959-457f-9f5b-1274bff2b4ec' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures</span></dt><dd>area: areacella</dd><dt><span>cell_methods</span></dt><dd>area: time: mean</dd><dt><span>comment</span></dt><dd>TREFHT</dd><dt><span>description</span></dt><dd>near-surface (usually, 2 meter) air temperature</dd><dt><span>frequency</span></dt><dd>mon</dd><dt><span>id</span></dt><dd>tas</dd><dt><span>long_name</span></dt><dd>Near-Surface Air Temperature</dd><dt><span>mipTable</span></dt><dd>Amon</dd><dt><span>out_name</span></dt><dd>tas</dd><dt><span>prov</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm</span></dt><dd>atmos</dd><dt><span>standard_name</span></dt><dd>air_temperature</dd><dt><span>time</span></dt><dd>time</dd><dt><span>time_label</span></dt><dd>time-mean</dd><dt><span>time_title</span></dt><dd>Temporal mean</dd><dt><span>title</span></dt><dd>Near-Surface Air Temperature</dd><dt><span>type</span></dt><dd>real</dd><dt><span>units</span></dt><dd>K</dd><dt><span>variable_id</span></dt><dd>tas</dd></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -867,7 +1044,7 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsut</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-963ffafa-8a68-4751-8f6e-ad521b98b635' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-963ffafa-8a68-4751-8f6e-ad521b98b635' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-585ee136-89b6-4fd3-9a02-57827aa18030' class='xr-var-data-in' type='checkbox'><label for='data-585ee136-89b6-4fd3-9a02-57827aa18030' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures :</span></dt><dd>area: areacella</dd><dt><span>cell_methods :</span></dt><dd>area: time: mean</dd><dt><span>comment :</span></dt><dd>FSUTOA</dd><dt><span>description :</span></dt><dd>at the top of the atmosphere</dd><dt><span>frequency :</span></dt><dd>mon</dd><dt><span>id :</span></dt><dd>rsut</dd><dt><span>long_name :</span></dt><dd>TOA Outgoing Shortwave Radiation</dd><dt><span>mipTable :</span></dt><dd>Amon</dd><dt><span>out_name :</span></dt><dd>rsut</dd><dt><span>positive :</span></dt><dd>up</dd><dt><span>prov :</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm :</span></dt><dd>atmos</dd><dt><span>standard_name :</span></dt><dd>toa_outgoing_shortwave_flux</dd><dt><span>time :</span></dt><dd>time</dd><dt><span>time_label :</span></dt><dd>time-mean</dd><dt><span>time_title :</span></dt><dd>Temporal mean</dd><dt><span>title :</span></dt><dd>TOA Outgoing Shortwave Radiation</dd><dt><span>type :</span></dt><dd>real</dd><dt><span>units :</span></dt><dd>W m-2</dd><dt><span>variable_id :</span></dt><dd>rsut</dd></dl></div><div class='xr-var-data'><table>
+</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsut</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-fb76d94e-ab42-4198-be42-2cb459e90313' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fb76d94e-ab42-4198-be42-2cb459e90313' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8cf012f5-d86a-4278-9c72-7f1e4c838dcf' class='xr-var-data-in' type='checkbox'><label for='data-8cf012f5-d86a-4278-9c72-7f1e4c838dcf' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures</span></dt><dd>area: areacella</dd><dt><span>cell_methods</span></dt><dd>area: time: mean</dd><dt><span>comment</span></dt><dd>FSUTOA</dd><dt><span>description</span></dt><dd>at the top of the atmosphere</dd><dt><span>frequency</span></dt><dd>mon</dd><dt><span>id</span></dt><dd>rsut</dd><dt><span>long_name</span></dt><dd>TOA Outgoing Shortwave Radiation</dd><dt><span>mipTable</span></dt><dd>Amon</dd><dt><span>out_name</span></dt><dd>rsut</dd><dt><span>positive</span></dt><dd>up</dd><dt><span>prov</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm</span></dt><dd>atmos</dd><dt><span>standard_name</span></dt><dd>toa_outgoing_shortwave_flux</dd><dt><span>time</span></dt><dd>time</dd><dt><span>time_label</span></dt><dd>time-mean</dd><dt><span>time_title</span></dt><dd>Temporal mean</dd><dt><span>title</span></dt><dd>TOA Outgoing Shortwave Radiation</dd><dt><span>type</span></dt><dd>real</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>variable_id</span></dt><dd>rsut</dd></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -961,7 +1138,7 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsdt</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-cc239b70-432e-467c-aa47-d5b63cbacf31' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-cc239b70-432e-467c-aa47-d5b63cbacf31' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-7f7c7f56-9407-4346-8091-7bde68ace0b5' class='xr-var-data-in' type='checkbox'><label for='data-7f7c7f56-9407-4346-8091-7bde68ace0b5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures :</span></dt><dd>area: areacella</dd><dt><span>cell_methods :</span></dt><dd>area: time: mean</dd><dt><span>comment :</span></dt><dd>SOLIN</dd><dt><span>description :</span></dt><dd>at the top of the atmosphere</dd><dt><span>frequency :</span></dt><dd>mon</dd><dt><span>id :</span></dt><dd>rsdt</dd><dt><span>long_name :</span></dt><dd>TOA Incident Shortwave Radiation</dd><dt><span>mipTable :</span></dt><dd>Amon</dd><dt><span>out_name :</span></dt><dd>rsdt</dd><dt><span>positive :</span></dt><dd>down</dd><dt><span>prov :</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm :</span></dt><dd>atmos</dd><dt><span>standard_name :</span></dt><dd>toa_incoming_shortwave_flux</dd><dt><span>time :</span></dt><dd>time</dd><dt><span>time_label :</span></dt><dd>time-mean</dd><dt><span>time_title :</span></dt><dd>Temporal mean</dd><dt><span>title :</span></dt><dd>TOA Incident Shortwave Radiation</dd><dt><span>type :</span></dt><dd>real</dd><dt><span>units :</span></dt><dd>W m-2</dd><dt><span>variable_id :</span></dt><dd>rsdt</dd></dl></div><div class='xr-var-data'><table>
+</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsdt</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-ed26bb18-e158-43f5-bfa0-e3c5b93be793' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-ed26bb18-e158-43f5-bfa0-e3c5b93be793' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-70de2f41-cbd8-4dc0-9b56-08cee7cd8e54' class='xr-var-data-in' type='checkbox'><label for='data-70de2f41-cbd8-4dc0-9b56-08cee7cd8e54' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures</span></dt><dd>area: areacella</dd><dt><span>cell_methods</span></dt><dd>area: time: mean</dd><dt><span>comment</span></dt><dd>SOLIN</dd><dt><span>description</span></dt><dd>at the top of the atmosphere</dd><dt><span>frequency</span></dt><dd>mon</dd><dt><span>id</span></dt><dd>rsdt</dd><dt><span>long_name</span></dt><dd>TOA Incident Shortwave Radiation</dd><dt><span>mipTable</span></dt><dd>Amon</dd><dt><span>out_name</span></dt><dd>rsdt</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>prov</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm</span></dt><dd>atmos</dd><dt><span>standard_name</span></dt><dd>toa_incoming_shortwave_flux</dd><dt><span>time</span></dt><dd>time</dd><dt><span>time_label</span></dt><dd>time-mean</dd><dt><span>time_title</span></dt><dd>Temporal mean</dd><dt><span>title</span></dt><dd>TOA Incident Shortwave Radiation</dd><dt><span>type</span></dt><dd>real</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>variable_id</span></dt><dd>rsdt</dd></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -1055,7 +1232,7 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rlut</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-63dd6541-bd5d-48ee-b504-a86d17e7f12c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-63dd6541-bd5d-48ee-b504-a86d17e7f12c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d0245df4-04c4-4352-af34-f2343f851b70' class='xr-var-data-in' type='checkbox'><label for='data-d0245df4-04c4-4352-af34-f2343f851b70' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures :</span></dt><dd>area: areacella</dd><dt><span>cell_methods :</span></dt><dd>area: time: mean</dd><dt><span>comment :</span></dt><dd>FLUT</dd><dt><span>description :</span></dt><dd>at the top of the atmosphere (to be compared with satellite measurements)</dd><dt><span>frequency :</span></dt><dd>mon</dd><dt><span>id :</span></dt><dd>rlut</dd><dt><span>long_name :</span></dt><dd>TOA Outgoing Longwave Radiation</dd><dt><span>mipTable :</span></dt><dd>Amon</dd><dt><span>out_name :</span></dt><dd>rlut</dd><dt><span>positive :</span></dt><dd>up</dd><dt><span>prov :</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm :</span></dt><dd>atmos</dd><dt><span>standard_name :</span></dt><dd>toa_outgoing_longwave_flux</dd><dt><span>time :</span></dt><dd>time</dd><dt><span>time_label :</span></dt><dd>time-mean</dd><dt><span>time_title :</span></dt><dd>Temporal mean</dd><dt><span>title :</span></dt><dd>TOA Outgoing Longwave Radiation</dd><dt><span>type :</span></dt><dd>real</dd><dt><span>units :</span></dt><dd>W m-2</dd><dt><span>variable_id :</span></dt><dd>rlut</dd></dl></div><div class='xr-var-data'><table>
+</table></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rlut</span></div><div class='xr-var-dims'>(member_id, dcpp_init_year, time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>dask.array&lt;chunksize=(1, 1, 360, 192, 288), meta=np.ndarray&gt;</div><input id='attrs-624cfdea-a494-4c46-a115-08b04e22837d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-624cfdea-a494-4c46-a115-08b04e22837d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6c1ead8a-f674-4a71-921e-a4ad69e7f738' class='xr-var-data-in' type='checkbox'><label for='data-6c1ead8a-f674-4a71-921e-a4ad69e7f738' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_measures</span></dt><dd>area: areacella</dd><dt><span>cell_methods</span></dt><dd>area: time: mean</dd><dt><span>comment</span></dt><dd>FLUT</dd><dt><span>description</span></dt><dd>at the top of the atmosphere (to be compared with satellite measurements)</dd><dt><span>frequency</span></dt><dd>mon</dd><dt><span>id</span></dt><dd>rlut</dd><dt><span>long_name</span></dt><dd>TOA Outgoing Longwave Radiation</dd><dt><span>mipTable</span></dt><dd>Amon</dd><dt><span>out_name</span></dt><dd>rlut</dd><dt><span>positive</span></dt><dd>up</dd><dt><span>prov</span></dt><dd>Amon ((isd.003))</dd><dt><span>realm</span></dt><dd>atmos</dd><dt><span>standard_name</span></dt><dd>toa_outgoing_longwave_flux</dd><dt><span>time</span></dt><dd>time</dd><dt><span>time_label</span></dt><dd>time-mean</dd><dt><span>time_title</span></dt><dd>Temporal mean</dd><dt><span>title</span></dt><dd>TOA Outgoing Longwave Radiation</dd><dt><span>type</span></dt><dd>real</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>variable_id</span></dt><dd>rlut</dd></dl></div><div class='xr-var-data'><table>
     <tr>
         <td>
             <table style="border-collapse: collapse;">
@@ -1149,4 +1326,4 @@ Attributes: (12/53)
 </svg>
         </td>
     </tr>
-</table></div></li></ul></div></li><li class='xr-section-item'><input id='section-a8557403-75f9-499c-a739-1bf88ef27e6b' class='xr-section-summary-in' type='checkbox' /><label for='section-a8557403-75f9-499c-a739-1bf88ef27e6b' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(53)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>Conventions :</span></dt><dd>CF-1.7 CMIP-6.2</dd><dt><span>activity_id :</span></dt><dd>RFMIP</dd><dt><span>branch_method :</span></dt><dd>standard</dd><dt><span>branch_time_in_child :</span></dt><dd>0.0</dd><dt><span>branch_time_in_parent :</span></dt><dd>182500.0</dd><dt><span>case_id :</span></dt><dd>1528</dd><dt><span>cesm_casename :</span></dt><dd>f.e21.F1850_BGC.f09_f09_mg17.CMIP6-RFMIP-ERF-4xco2.001</dd><dt><span>contact :</span></dt><dd>cesm_cmip6@ucar.edu</dd><dt><span>data_specs_version :</span></dt><dd>01.00.30</dd><dt><span>experiment :</span></dt><dd>An uncoupled (atmosphere and land) experiment with interactive vegetation in which sea surface temperatures (SST) and sea ice concentrations (SIC) are fixed at model-specific pre-industrial control climatology. Carbon Dioxide concentrations set to 4 times Pre-Industrial values, other forcing agents are specified at pre-industrial values. Run for 30 years.</dd><dt><span>experiment_id :</span></dt><dd>piClim-4xCO2</dd><dt><span>external_variables :</span></dt><dd>areacella</dd><dt><span>forcing_index :</span></dt><dd>1</dd><dt><span>frequency :</span></dt><dd>mon</dd><dt><span>further_info_url :</span></dt><dd>https://furtherinfo.es-doc.org/CMIP6.NCAR.CESM2.piClim-4xCO2.none.r1i1p1f1</dd><dt><span>grid :</span></dt><dd>native 0.9x1.25 finite volume grid (192x288 latxlon)</dd><dt><span>grid_label :</span></dt><dd>gn</dd><dt><span>initialization_index :</span></dt><dd>1</dd><dt><span>institution :</span></dt><dd>National Center for Atmospheric Research, Climate and Global Dynamics Laboratory, 1850 Table Mesa Drive, Boulder, CO 80305, USA</dd><dt><span>institution_id :</span></dt><dd>NCAR</dd><dt><span>license :</span></dt><dd>CMIP6 model data produced by &lt;The National Center for Atmospheric Research&gt; is licensed under a Creative Commons Attribution-[]ShareAlike 4.0 International License (https://creativecommons.org/licenses/). Consult https://pcmdi.llnl.gov/CMIP6/TermsOfUse for terms of use governing CMIP6 output, including citation requirements and proper acknowledgment. Further information about this data, including some limitations, can be found via the further_info_url (recorded as a global attribute in this file)[]. The data producers and data providers make no warranty, either express or implied, including, but not limited to, warranties of merchantability and fitness for a particular purpose. All liabilities arising from the supply of the information (including any liability arising in negligence) are excluded to the fullest extent permitted by law.</dd><dt><span>mip_era :</span></dt><dd>CMIP6</dd><dt><span>model_doi_url :</span></dt><dd>https://doi.org/10.5065/D67H1H0V</dd><dt><span>nominal_resolution :</span></dt><dd>100 km</dd><dt><span>parent_activity_id :</span></dt><dd>CMIP</dd><dt><span>parent_experiment_id :</span></dt><dd>piControl</dd><dt><span>parent_mip_era :</span></dt><dd>CMIP6</dd><dt><span>parent_source_id :</span></dt><dd>CESM2</dd><dt><span>parent_time_units :</span></dt><dd>days since 0001-01-01 00:00:00</dd><dt><span>parent_variant_label :</span></dt><dd>r1i1p1f1</dd><dt><span>physics_index :</span></dt><dd>1</dd><dt><span>product :</span></dt><dd>model-output</dd><dt><span>realization_index :</span></dt><dd>1</dd><dt><span>realm :</span></dt><dd>atmos</dd><dt><span>source :</span></dt><dd>CESM2 (2017): atmosphere: CAM6 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); ocean: POP2 (320x384 longitude/latitude; 60 levels; top grid cell 0-10 m); sea_ice: CICE5.1 (same grid as ocean); land: CLM5 0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); aerosol: MAM4 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); atmoschem: MAM4 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); landIce: CISM2.1; ocnBgchem: MARBL (320x384 longitude/latitude; 60 levels; top grid cell 0-10 m)</dd><dt><span>source_id :</span></dt><dd>CESM2</dd><dt><span>source_type :</span></dt><dd>AGCM AER</dd><dt><span>status :</span></dt><dd>2020-06-20;created; by gcs.cmip6.ldeo@gmail.com</dd><dt><span>sub_experiment :</span></dt><dd>none</dd><dt><span>sub_experiment_id :</span></dt><dd>none</dd><dt><span>table_id :</span></dt><dd>Amon</dd><dt><span>variant_info :</span></dt><dd>f.e21.F1850_BGC.f09_f09_mg17.CMIP6-RFMIP-ERF-4xco2.001: Quantify model-specific effective radiative forcing (ERF) of 4xCO2</dd><dt><span>variant_label :</span></dt><dd>r1i1p1f1</dd><dt><span>intake_esm_attrs:activity_id :</span></dt><dd>RFMIP</dd><dt><span>intake_esm_attrs:institution_id :</span></dt><dd>NCAR</dd><dt><span>intake_esm_attrs:source_id :</span></dt><dd>CESM2</dd><dt><span>intake_esm_attrs:experiment_id :</span></dt><dd>piClim-4xCO2</dd><dt><span>intake_esm_attrs:member_id :</span></dt><dd>r1i1p1f1</dd><dt><span>intake_esm_attrs:table_id :</span></dt><dd>Amon</dd><dt><span>intake_esm_attrs:grid_label :</span></dt><dd>gn</dd><dt><span>intake_esm_attrs:version :</span></dt><dd>20190815</dd><dt><span>intake_esm_attrs:_data_format_ :</span></dt><dd>zarr</dd><dt><span>intake_esm_dataset_key :</span></dt><dd>RFMIP.NCAR.CESM2.piClim-4xCO2.Amon.gn</dd></dl></div></li></ul></div></div>
+</table></div></li></ul></div></li><li class='xr-section-item'><input id='section-16e827a5-c2dd-4b54-ac82-4209d3544f56' class='xr-section-summary-in' type='checkbox' /><label for='section-16e827a5-c2dd-4b54-ac82-4209d3544f56' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(53)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>Conventions</span></dt><dd>CF-1.7 CMIP-6.2</dd><dt><span>activity_id</span></dt><dd>RFMIP</dd><dt><span>branch_method</span></dt><dd>standard</dd><dt><span>branch_time_in_child</span></dt><dd>0.0</dd><dt><span>branch_time_in_parent</span></dt><dd>182500.0</dd><dt><span>case_id</span></dt><dd>1528</dd><dt><span>cesm_casename</span></dt><dd>f.e21.F1850_BGC.f09_f09_mg17.CMIP6-RFMIP-ERF-4xco2.001</dd><dt><span>contact</span></dt><dd>cesm_cmip6@ucar.edu</dd><dt><span>data_specs_version</span></dt><dd>01.00.30</dd><dt><span>experiment</span></dt><dd>An uncoupled (atmosphere and land) experiment with interactive vegetation in which sea surface temperatures (SST) and sea ice concentrations (SIC) are fixed at model-specific pre-industrial control climatology. Carbon Dioxide concentrations set to 4 times Pre-Industrial values, other forcing agents are specified at pre-industrial values. Run for 30 years.</dd><dt><span>experiment_id</span></dt><dd>piClim-4xCO2</dd><dt><span>external_variables</span></dt><dd>areacella</dd><dt><span>forcing_index</span></dt><dd>1</dd><dt><span>frequency</span></dt><dd>mon</dd><dt><span>further_info_url</span></dt><dd>https://furtherinfo.es-doc.org/CMIP6.NCAR.CESM2.piClim-4xCO2.none.r1i1p1f1</dd><dt><span>grid</span></dt><dd>native 0.9x1.25 finite volume grid (192x288 latxlon)</dd><dt><span>grid_label</span></dt><dd>gn</dd><dt><span>initialization_index</span></dt><dd>1</dd><dt><span>institution</span></dt><dd>National Center for Atmospheric Research, Climate and Global Dynamics Laboratory, 1850 Table Mesa Drive, Boulder, CO 80305, USA</dd><dt><span>institution_id</span></dt><dd>NCAR</dd><dt><span>license</span></dt><dd>CMIP6 model data produced by &lt;The National Center for Atmospheric Research&gt; is licensed under a Creative Commons Attribution-[]ShareAlike 4.0 International License (https://creativecommons.org/licenses/). Consult https://pcmdi.llnl.gov/CMIP6/TermsOfUse for terms of use governing CMIP6 output, including citation requirements and proper acknowledgment. Further information about this data, including some limitations, can be found via the further_info_url (recorded as a global attribute in this file)[]. The data producers and data providers make no warranty, either express or implied, including, but not limited to, warranties of merchantability and fitness for a particular purpose. All liabilities arising from the supply of the information (including any liability arising in negligence) are excluded to the fullest extent permitted by law.</dd><dt><span>mip_era</span></dt><dd>CMIP6</dd><dt><span>model_doi_url</span></dt><dd>https://doi.org/10.5065/D67H1H0V</dd><dt><span>nominal_resolution</span></dt><dd>100 km</dd><dt><span>parent_activity_id</span></dt><dd>CMIP</dd><dt><span>parent_experiment_id</span></dt><dd>piControl</dd><dt><span>parent_mip_era</span></dt><dd>CMIP6</dd><dt><span>parent_source_id</span></dt><dd>CESM2</dd><dt><span>parent_time_units</span></dt><dd>days since 0001-01-01 00:00:00</dd><dt><span>parent_variant_label</span></dt><dd>r1i1p1f1</dd><dt><span>physics_index</span></dt><dd>1</dd><dt><span>product</span></dt><dd>model-output</dd><dt><span>realization_index</span></dt><dd>1</dd><dt><span>realm</span></dt><dd>atmos</dd><dt><span>source</span></dt><dd>CESM2 (2017): atmosphere: CAM6 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); ocean: POP2 (320x384 longitude/latitude; 60 levels; top grid cell 0-10 m); sea_ice: CICE5.1 (same grid as ocean); land: CLM5 0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); aerosol: MAM4 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); atmoschem: MAM4 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); landIce: CISM2.1; ocnBgchem: MARBL (320x384 longitude/latitude; 60 levels; top grid cell 0-10 m)</dd><dt><span>source_id</span></dt><dd>CESM2</dd><dt><span>source_type</span></dt><dd>AGCM AER</dd><dt><span>status</span></dt><dd>2020-06-20;created; by gcs.cmip6.ldeo@gmail.com</dd><dt><span>sub_experiment</span></dt><dd>none</dd><dt><span>sub_experiment_id</span></dt><dd>none</dd><dt><span>table_id</span></dt><dd>Amon</dd><dt><span>variant_info</span></dt><dd>f.e21.F1850_BGC.f09_f09_mg17.CMIP6-RFMIP-ERF-4xco2.001: Quantify model-specific effective radiative forcing (ERF) of 4xCO2</dd><dt><span>variant_label</span></dt><dd>r1i1p1f1</dd><dt><span>intake_esm_attrs:activity_id</span></dt><dd>RFMIP</dd><dt><span>intake_esm_attrs:institution_id</span></dt><dd>NCAR</dd><dt><span>intake_esm_attrs:source_id</span></dt><dd>CESM2</dd><dt><span>intake_esm_attrs:experiment_id</span></dt><dd>piClim-4xCO2</dd><dt><span>intake_esm_attrs:member_id</span></dt><dd>r1i1p1f1</dd><dt><span>intake_esm_attrs:table_id</span></dt><dd>Amon</dd><dt><span>intake_esm_attrs:grid_label</span></dt><dd>gn</dd><dt><span>intake_esm_attrs:version</span></dt><dd>20190815</dd><dt><span>intake_esm_attrs:_data_format_</span></dt><dd>zarr</dd><dt><span>intake_esm_dataset_key</span></dt><dd>RFMIP.NCAR.CESM2.piClim-4xCO2.Amon.gn</dd></dl></div></li></ul></div></div>
